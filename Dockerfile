@@ -1,6 +1,6 @@
 # crosspoint-sync — no native deps (uses Node's built-in node:sqlite)
 # The base is pinned by digest so builds are reproducible; Dependabot bumps it.
-ARG NODE_IMAGE=node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1
+ARG NODE_IMAGE=node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 
 FROM ${NODE_IMAGE} AS build
 WORKDIR /app
