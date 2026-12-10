@@ -1,8 +1,8 @@
 # crosspoint-sync — no native deps (uses Node's built-in node:sqlite)
 # The base is pinned by digest so builds are reproducible; Dependabot bumps it.
-ARG NODE_IMAGE=node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+# Keep the image literal in each FROM line: Dependabot does not resolve ARG-based FROMs.
 
-FROM ${NODE_IMAGE} AS build
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -12,7 +12,7 @@ RUN npm run build && npm prune --omit=dev
 
 # The CrossPoint Sync app's web build (the same React app the phone/desktop app
 # ships), served at /app/. Only the web half: no Rust/Tauri build needed.
-FROM ${NODE_IMAGE} AS web
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS web
 WORKDIR /web
 COPY app/package.json app/package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -21,7 +21,7 @@ COPY app/public ./public
 COPY app/src ./src
 RUN npx vite build
 
-FROM ${NODE_IMAGE}
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 # Patch the base's OS packages, and drop the package managers: the server never
 # installs anything at runtime, and they carry most of the base image's CVEs.
 RUN apk upgrade --no-cache \
